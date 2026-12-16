@@ -43,6 +43,7 @@ merged_into_any() {
 git for-each-ref --format='%(refname:short) %(upstream:short)' refs/heads |
     while read -r branch upstream; do
         is_main "$branch" && continue
+        git symbolic-ref -q "refs/heads/$branch" >/dev/null && continue
 
         if [ $force -eq 1 ]; then
             [ -n "$upstream" ] && merged_into_any "$upstream" &&
